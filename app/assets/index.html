@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VHS83</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+@font-face{font-family:'Bebas Neue';src:url(bebas.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(barlow500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(barlow600.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(barlow700.woff2)}
+:root{--bg:#0a0a0c;--pan:#16161a;--line:#2c2c33;--ink:#f4f1ea;--soft:#b9b6b0;--red:#ff2d3d;--cy:#35e0ff;--gold:#f3d9a0;--b:'Bebas Neue',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#050506;color:var(--ink);font:500 16px/1.4 Barlow,'Segoe UI',sans-serif;overflow:hidden;display:grid;place-items:center}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--b);font-weight:400;line-height:1}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}a{text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column}
+.go{height:56px;border-radius:10px;background:var(--red);color:#0a0a0c;font:400 26px/1 var(--b);display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#intro{position:absolute;inset:0;z-index:30;width:100%;background:radial-gradient(circle at 50% 30%,rgba(10,10,12,.2),rgba(10,10,12,.95) 62%),repeating-linear-gradient(180deg,transparent 0 92px,#050506 92px 102px),repeating-linear-gradient(90deg,#26262a 0 3px,#101013 3px 17px,#08080a 17px 19px,#303034 19px 30px,#08080a 30px 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s}
+#intro.off{opacity:0;pointer-events:none}
+#intro .logo{width:min(64%,250px,32vh)}
+.slot{height:160px;width:230px;margin-top:4vh;overflow:hidden}
+.tape{height:160px;border-radius:10px 10px 0 0;background:#1c1c20;box-shadow:inset 0 0 0 2px #38383f;padding:16px 18px;animation:eat 2.7s cubic-bezier(.5,0,.3,1) both}
+@keyframes eat{0%{transform:translateY(-165px)}35%,55%{transform:translateY(12px)}100%{transform:translateY(165px)}}
+.lab{height:96px;border-radius:4px;background:linear-gradient(var(--red) 0 7px,#f59a2f 7px 14px,var(--cy) 14px 21px,var(--ink) 21px);color:#0a0a0c;padding:29px 12px 0;text-align:left;font-weight:600;line-height:1.2}
+.lab b{display:block;font:400 32px/1 var(--b)}
+.vcr{position:relative;width:min(350px,90%);height:118px;border-radius:10px;background:linear-gradient(#2b2b30,#17171a 30%,#101013);box-shadow:0 -1px #4a4a52,0 20px 40px #000;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0;font-weight:700}
+.vcr::before{content:"";position:absolute;inset:0 48px auto;height:12px;background:#000;border-radius:0 0 4px 4px}
+.led{background:#04090b;border-radius:6px;padding:10px 14px;font:400 38px/1 var(--b);letter-spacing:3px;color:var(--cy);text-shadow:0 0 12px rgba(53,224,255,.8);min-width:130px;text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);margin-right:8px}
+</style>
+<button id="intro" aria-label="Passer l'ouverture">
+<span class="logo"><img class="k" src="lk7.webp" alt=""><img class="v" src="lvhs.webp" alt=""><img class="f1" src="lvhs.webp" alt=""><img class="f2" src="lvhs.webp" alt=""><img class="n" src="l83.webp" alt=""></span>
+<span class="slot"><span class="tape" style="display:block"><span class="lab" style="display:block"><b>Dimanche soir</b><span id="etiq">Ciné club VHS83</span></span></span></span>
+<span class="vcr"><span class="led" id="led">20:30</span><span><i class="dot"></i>Lecture</span></span>
+</button>
+
+<style>
+.hero{position:relative;flex:0 0 39%;overflow:hidden}
+.hero{background:#060818}#grille{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--bg))}
+.logo{position:relative;display:block;aspect-ratio:900/788}
+.hero .logo{position:absolute;left:50%;top:14px;height:calc(100% - 118px);transform:translateX(-50%) perspective(600px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
+.logo>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.logo::before{content:"";position:absolute;left:50%;top:48%;height:98%;aspect-ratio:1;border-radius:50%;border:3px solid #7feeff;background:rgba(4,20,38,.55);box-shadow:0 0 22px rgba(53,224,255,.8),inset 0 0 22px rgba(53,224,255,.45);transform:translate(-50%,-50%);animation:souffle 3s ease-in-out infinite alternate}
+@keyframes souffle{from{opacity:.65}to{opacity:1}}
+.k{animation:flotte 3.6s ease-in-out infinite alternate;transform-origin:52% 45%}
+@keyframes flotte{from{transform:translateY(1%) rotate(1deg)}to{transform:translateY(-3%) rotate(-2.5deg)}}
+.v{animation:saute 5s steps(1) infinite}
+@keyframes saute{0%,86%,96%{transform:none}87%{transform:translateX(-2.5%) skewX(4deg)}89%{transform:translateX(2%)}91%{transform:translateX(-1%) skewX(-6deg)}93%{transform:translateX(1.5%) scaleY(1.03)}}
+.f1,.f2{opacity:0;animation:fant 5s steps(1) infinite}
+.f1{filter:hue-rotate(110deg)}.f2{filter:hue-rotate(-90deg);animation-name:fant2}
+@keyframes fant{0%,86%,96%{opacity:0}87%{opacity:.9;clip-path:inset(46% 0 44% 0);transform:translateX(9%)}89%{opacity:.9;clip-path:inset(62% 0 30% 0);transform:translateX(-8%)}91%{opacity:.9;clip-path:inset(52% 0 34% 0);transform:translateX(6%)}93%{opacity:.8;clip-path:inset(68% 0 24% 0);transform:translateX(-10%)}}
+@keyframes fant2{0%,86%,96%{opacity:0}87%{opacity:.9;clip-path:inset(66% 0 26% 0);transform:translateX(-9%)}89%{opacity:.9;clip-path:inset(44% 0 48% 0);transform:translateX(7%)}91%{opacity:.9;clip-path:inset(60% 0 32% 0);transform:translateX(-7%)}93%{opacity:.8;clip-path:inset(50% 0 42% 0);transform:translateX(9%)}}
+.n{animation:neon 7s linear infinite}
+@keyframes neon{0%,40%,43%,46%,71%,74%,100%{opacity:1}41%,44.500%,72%{opacity:.25}}
+.zap .v,.zap .f1,.zap .f2{animation-duration:.55s;animation-timing-function:steps(1)}.zap .v,.zap .f1,.zap .f2{animation-delay:-.46s}.zap .n{animation-duration:.8s}
+@media(min-height:690px){.hero{flex-basis:46%}}
+.gear{position:absolute;right:14px;top:14px;z-index:2;width:46px;height:46px;border-radius:10px;background:rgba(10,10,12,.8);display:grid;place-items:center}
+.neon{position:absolute;z-index:1;left:20px;right:20px;bottom:12px;border:3px solid var(--red);border-radius:14px;background:rgba(10,10,12,.9);box-shadow:0 0 18px rgba(255,45,61,.65),inset 0 0 14px rgba(255,45,61,.35);padding:10px 16px 8px;display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#d8d4cc}
+.neon b{display:block;font:400 clamp(28px,8.6vw,36px)/1.05 var(--b);white-space:nowrap;color:var(--gold)}
+@media(min-width:420px){.neon b{font-size:35px}}
+.neon div+div{text-align:right}.neon div+div b{color:var(--cy);text-shadow:0 0 12px rgba(53,224,255,.6)}
+.prog{flex:1;min-height:0;overflow-y:auto;padding:10px 20px 0;display:flex;flex-direction:column;gap:14px}
+.film-l{display:flex;gap:16px;align-items:center;text-align:left;width:100%}
+.film-l img{width:84px;height:120px;object-fit:cover;border-radius:4px;flex:none}
+.film-l i{font:400 25px/1 var(--b);color:var(--cy)}.film-l h2{font-size:31px;margin:2px 0 4px}.film-l p{font-size:15px;color:var(--soft)}
+.film-l u{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:15px;font-weight:700;text-decoration:none;color:var(--cy)}.ext{width:18px;height:18px}.film-l:active{opacity:.7}
+#films{display:flex;flex-direction:column;gap:14px}
+.film-l img{background:var(--pan)}
+.court{display:block;border-top:1px solid var(--line);padding-top:10px;font-size:15px;color:var(--soft)}.court b{color:var(--ink)}
+.vide{border:2px dashed #3a3a44;border-radius:14px;padding:26px 20px;text-align:center}.vide h2{font-size:34px;margin-bottom:8px}.vide p{color:var(--soft)}
+.vide a{display:inline-grid;place-items:center;height:46px;padding:0 20px;margin-top:16px;border:2px solid var(--cy);border-radius:8px;color:var(--cy);font-weight:700}
+.eteint{animation:neon 7s linear infinite}
+.cta{display:flex;gap:10px;margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:var(--bg)}.cta .go{flex:1}
+.bell{width:56px;border-radius:10px;border:2px solid #5a5a62;background:var(--pan);display:grid;place-items:center;color:var(--soft)}
+.bell.on{border-color:var(--gold);color:var(--gold)}.bell.on svg{fill:var(--gold)}
+</style>
+<section class="scr" id="accueil">
+<div class="hero" id="hero"><canvas id="grille" aria-hidden="true"></canvas>
+<button class="logo" id="logo" aria-label="VHS83, appuie pour dérégler l'image"><img class="k" src="lk7.webp" alt=""><img class="v" src="lvhs.webp" alt=""><img class="f1" src="lvhs.webp" alt=""><img class="f2" src="lvhs.webp" alt=""><img class="n" src="l83.webp" alt=""></button>
+<button class="gear" data-sheet="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<div class="neon"><div><span id="quoi">Projection du dimanche</span><b id="jour"></b></div><div><span id="dans">dans</span><b id="cpt"></b></div></div></div>
+<div class="prog">
+<div id="films"></div>
+<div class="cta"><button class="go" data-go="salle">Entrer dans la salle</button><button class="bell" id="bell" data-sheet="rappel" aria-label="Rappel du dimanche"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9M10 20.500a2.200 2.200 0 0 0 4 0"/></svg></button></div>
+</div>
+</section>
+
+<style>
+.haut{flex:none;height:60px;padding:6px 12px;display:flex;gap:8px;background:#101014;border-bottom:1px solid var(--line)}
+.seg{flex:1;display:grid;grid-template-columns:1fr 1fr;background:#1b1b21;border-radius:10px;padding:3px}
+.seg button{border-radius:8px;font-weight:700;font-size:15px;color:var(--soft)}
+.seg [aria-pressed=true]{background:#2d2d35;color:var(--cy)}
+.plein{width:48px;border-radius:10px;background:#1b1b21;display:grid;place-items:center}
+.rev{flex:1;border-radius:10px;background:var(--cy);color:#0a0a0c;font-weight:700}
+.att{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.att .logo{width:min(60%,230px)}.att h2{font-size:32px}.att p{color:var(--soft);max-width:280px}.att .go{padding:0 28px;margin-top:6px}
+</style>
+<section class="scr" id="salle" hidden>
+<div class="haut"><div class="seg" id="seg" role="group" aria-label="Affichage"><button id="m-film" aria-pressed="true">Film et chat</button><button id="m-chat" aria-pressed="false">Chat seul</button></div>
+<button class="plein" id="plein" aria-label="Film en grand, téléphone couché"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="rev" id="rev" hidden>Retour à la salle</button></div>
+<div class="att"><span class="logo"><img class="k" src="lk7.webp" alt=""><img class="v" src="lvhs.webp" alt=""><img class="n" src="l83.webp" alt=""></span>
+<h2 id="att-t">La salle ouvre ses portes</h2><p id="att-p">Quelques secondes, le temps d'éteindre les lumières.</p><button class="go" id="reess" hidden>Réessayer</button></div>
+</section>
+
+<style>
+#club{padding:22px 20px 0;overflow-y:auto}
+#club h1{font-size:44px;flex:none}#club>p{color:var(--soft);margin:2px 0 16px}
+.k7{flex:none;width:100%;min-height:72px;margin-bottom:8px;border-radius:5px;background:#1c1c20;box-shadow:inset 0 0 0 2px #303036;display:flex;align-items:center;padding:8px 10px;gap:10px;text-align:left}
+.k7:active{box-shadow:inset 0 0 0 2px var(--cy)}
+.k7::before{content:"";width:30px;height:32px;flex:none;border-radius:3px;background:repeating-linear-gradient(90deg,#0a0a0c 0 3px,#34343a 3px 6px)}
+.k7 span{flex:1;border-radius:3px;background:var(--ink);color:#0a0a0c;border-left:14px solid var(--c);display:block;position:relative;padding:8px 40px 7px 12px;font-size:14px;line-height:1.25;font-weight:600}
+.k7 b{display:block;font:400 25px/1 var(--b)}.k7 svg{position:absolute;right:10px;top:50%;margin-top:-11px;width:22px;height:22px}
+#club h2{font-size:28px;margin:16px 0 4px;flex:none}
+#club details{border-bottom:1px solid var(--line);flex:none}#club details:last-child{margin-bottom:20px}
+#club summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer;list-style:none}
+#club summary::-webkit-details-marker{display:none}#club summary svg{color:var(--cy);transition:transform .2s}#club [open] summary svg{transform:rotate(180deg)}
+#club details p{color:var(--soft);padding-bottom:14px}
+</style>
+<section class="scr" id="club" hidden>
+<h1>Le club</h1><p>Tous les liens de VHS83</p>
+<a class="k7" style="--c:#7b86ff" href="https://discord.gg/cSdW9nQEzw"><span><b>Discord</b>Discute avec le club toute la semaine<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg></span></a>
+<a class="k7" style="--c:#35e0ff" href="https://letterboxd.com/vhs83/list/archive-diffusion/"><span><b>Archive Letterboxd</b>Tous les films déjà projetés<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg></span></a>
+<a class="k7" style="--c:#f59a2f" href="https://twitter.com/vhs_83"><span><b>Twitter</b>Les annonces, @vhs_83<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg></span></a>
+<button class="k7" style="--c:#ff2d3d" id="inscrire"><span><b>Créer mon profil</b>Gratuit et sans adresse email<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg></span></button>
+<button class="k7" style="--c:#f3d9a0" id="invite"><span><b>Inviter un ami</b>Partage l'adresse de la salle<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg></span></button>
+<h2>Questions fréquentes</h2>
+<details><summary>Quand ont lieu les séances ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Chaque dimanche soir. Preshow à 20H30, premier film à 21H00, deuxième film à 22H30.</p></details>
+<details><summary>Comment avoir ma photo dans le chat ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Crée ton profil CyTube, c'est gratuit et sans adresse email. Tu pourras ensuite ajouter ta photo.</p></details>
+<details><summary>Je peux être sur ordi et sur l'appli ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Oui, mais pas avec le même pseudo. Regarde sur ordi sans te connecter, et écris depuis l'appli en Chat seul.</p></details>
+</section>
+
+<style>
+nav{flex:none;height:74px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#101014;font-size:14px;font-weight:600}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav [aria-current]{color:var(--cy)}
+#voile{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.65)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;max-height:88%;overflow-y:auto;background:#17171b;border-radius:18px 18px 0 0;border-top:2px solid var(--red);padding:20px 20px 24px;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(60%)}to{transform:none}}
+.sheet h2{font-size:34px;margin-bottom:6px}.sheet>p{color:var(--soft);margin-bottom:14px}.sheet h3{font-size:23px;margin:16px 0 8px}
+.lig{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:54px;text-align:left;border-bottom:1px solid var(--line);font-weight:600}
+.lig small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.sw{width:52px;height:30px;border-radius:15px;background:#3a3a42;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s}
+[aria-checked=true] .sw{background:#0d8fa8}[aria-checked=true] .sw::after{transform:translateX(22px)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{height:50px;border-radius:9px;background:#26262c;font-weight:700}
+.pick [aria-pressed=true]{background:var(--cy);color:#0a0a0c}
+.sheet .go{width:100%;margin-top:18px}.sheet .sec{width:100%;height:50px;margin-top:10px;border-radius:10px;border:2px solid #5a5a62;font-weight:700}
+</style>
+<nav aria-label="Navigation">
+<button data-go="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Accueil</button>
+<button data-go="salle"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.500-5 2.500z"/></svg>La salle</button>
+<button data-go="club"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>Le club</button>
+</nav>
+<div id="voile" hidden></div>
+<div class="sheet" id="rappel" role="dialog" aria-label="Rappel du dimanche" hidden><h2>Rappel du dimanche</h2><p>Ton téléphone te prévient avant la séance.</p>
+<button class="lig" id="sw-rap" role="switch" aria-checked="false"><span>Me prévenir chaque dimanche</span><i class="sw"></i></button>
+<h3>À quelle heure ?</h3><div class="pick" id="heures"><button aria-pressed="false">19H30</button><button aria-pressed="false">20H00</button><button aria-pressed="true">20H15</button></div>
+<button class="go" id="test">Essayer la notification</button><button class="sec" data-close>Fermer</button></div>
+<div class="sheet" id="reglages" role="dialog" aria-label="Réglages" hidden><h2>Réglages</h2><p>Application VHS83, version 1.0</p>
+<button class="lig" id="connect"><span>Me connecter à CyTube<small>Pour écrire avec ton pseudo</small></span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<h3>Effet cassette sur le film</h3><div class="pick" id="vhs"><button data-v="neuve" aria-pressed="true">Neuve</button><button data-v="louee" aria-pressed="false">Louée</button><button data-v="usee" aria-pressed="false">Usée</button></div>
+<button class="lig" id="sw-ecr" role="switch" aria-checked="true" style="margin-top:14px"><span>Écran toujours allumé<small>Pendant que tu es dans la salle</small></span><i class="sw"></i></button>
+<button class="lig" id="rejouer"><span>Revoir l'ouverture</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="sec" data-close>Fermer</button></div>
+<div class="sheet" id="aide" role="dialog" aria-label="Chat seul" hidden><h2>Chat seul</h2><p style="color:var(--ink)">Tu regardes sur ordi ? Reste déconnecté là bas et connecte toi ici.</p><p>CyTube n'accepte pas le même pseudo sur deux appareils. Le film n'est pas chargé dans l'appli : pas de son en double, moins de batterie.</p><button class="go" data-close>Compris</button></div>
+
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const M=(f,...a)=>window.Appli?Appli[f](...a):undefined;const lu=(k,d)=>window.Appli?Appli.lire(k,d):d;
+
+/* navigation */
+let ecran='accueil';
+const go=n=>{ecran=n;for(const s of ['accueil','salle','club'])$(s).hidden=s!==n;all('nav button').forEach(b=>b.dataset.go===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));M('ecran',n)};
+const sheet=n=>{all('.sheet').forEach(s=>s.hidden=s.id!==n);$('voile').hidden=!n;M('voile',!!n)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-sheet],[data-close]');if(!t)return;if(t.dataset.go)go(t.dataset.go);else sheet(t.dataset.sheet||'')});
+$('voile').onclick=()=>sheet('');
+
+/* ouverture */
+let ti;const ouvre=()=>{const i=$('intro'),t=i.querySelector('.tape');i.classList.remove('off');t.style.animation='none';t.offsetWidth;t.style.animation='';clearTimeout(ti);ti=setTimeout(()=>i.classList.add('off'),2900)};
+$('intro').onclick=()=>{clearTimeout(ti);$('intro').classList.add('off')};
+$('rejouer').onclick=()=>{sheet('');go('accueil');ouvre()};
+
+/* logo : il suit le doigt, et se dérègle quand on appuie */
+const hero=$('hero'),lg=$('logo');let tz;
+hero.onpointermove=e=>{const b=hero.getBoundingClientRect();lg.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*26+'deg');lg.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*20+'deg')};
+hero.onpointerleave=()=>{lg.style.removeProperty('--ry');lg.style.removeProperty('--rx')};
+lg.onclick=()=>{clearTimeout(tz);lg.classList.add('zap');tz=setTimeout(()=>lg.classList.remove('zap'),900)};
+
+/* grille du logo : sol et plafond qui défilent */
+const cv=$('grille'),cx=cv.getContext('2d'),calme=matchMedia('(prefers-reduced-motion:reduce)');
+const grille=t=>{const w=hero.clientWidth,h=hero.clientHeight,r=Math.min(devicePixelRatio||1,2);if(!w)return;
+if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+cx.setTransform(r,0,0,r,0,0);const mx=w/2,my=14+(h-118)*.48,e=26,g=cx.createLinearGradient(0,0,0,h),p=my/h;
+g.addColorStop(0,'#062430');g.addColorStop(Math.max(0,p-.22),'#0b1034');g.addColorStop(p,'#5a127c');g.addColorStop(p+.2,'#0b1034');g.addColorStop(1,'#062430');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+const f=(t/1400)%1;
+for(const d of [-1,1]){const fin=d<0?my:h-my;
+for(let n=0;n<11;n++){const y=e+150/(n+1-f)-150/11.5;if(y>fin+4||y<e)continue;const a=Math.min(1,(y-e)/70);cx.strokeStyle='rgba(53,224,255,'+(.12+.7*a)+')';cx.lineWidth=.8+1.6*a;cx.beginPath();cx.moveTo(0,my+d*y);cx.lineTo(w,my+d*y);cx.stroke()}
+const l=cx.createLinearGradient(0,my+d*e,0,my+d*fin);l.addColorStop(0,'rgba(53,224,255,.08)');l.addColorStop(1,'rgba(53,224,255,.75)');cx.strokeStyle=l;cx.lineWidth=1.4;
+for(let n=-9;n<=9;n++){cx.beginPath();cx.moveTo(mx+n*e*.95,my+d*e);cx.lineTo(mx+n*fin*.95,my+d*fin);cx.stroke()}}
+const q=cx.createRadialGradient(mx,my,0,mx,my,w*.6);q.addColorStop(0,'rgba(224,40,200,.5)');q.addColorStop(1,'rgba(224,40,200,0)');cx.save();cx.translate(0,my*.62);cx.scale(1,.38);cx.fillStyle=q;cx.fillRect(0,-my,w,h*3);cx.restore()};
+let der=0;const boucle=t=>{if(!document.hidden&&ecran==='accueil'&&t-der>30){der=t;grille(calme.matches?0:t)}requestAnimationFrame(boucle)};requestAnimationFrame(boucle);
+
+/* programme de la semaine : seance.json. Les heures sont celles de Paris */
+const p2=n=>String(n).padStart(2,'0'),HM=t=>{const m=/(\d{1,2})\s*[Hh:]\s*(\d{0,2})/.exec(t||'');return m?[+m[1],+(m[2]||0)]:[20,30]};
+const paris=(y,m,d,h,mi)=>{const u=Date.UTC(y,m-1,d,h,mi),q=t=>{const o={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Paris',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(t))o[x.type]=+x.value;return o};const o=q(u);return u-(Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-u)};
+const jourParis=t=>{const o={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(t))o[x.type]=+x.value;return o};
+const DUREE=4.5*36e5;let sc={},vue={};
+const dimanche=apres=>{for(let i=0;i<9;i++){const o=jourParis(apres+i*864e5),j=new Date(Date.UTC(o.year,o.month-1,o.day));if(j.getUTCDay()===0){const t=paris(o.year,o.month,o.day,20,30);if(t+DUREE>apres)return{t,d:j}}}};
+const calcul=()=>{const n=Date.now(),m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(sc.date||'');
+if(m){const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3])),[h,mi]=HM(sc.preshow),t=paris(+m[1],+m[2],+m[3],h,mi);
+if(t+DUREE>n){if(sc.statut==='annonce')return{e:'annonce',t,d};if(sc.statut==='relache'){const s=dimanche(t+DUREE+1);return{e:'relache',t:s.t,d:s.d}}}}
+return{e:'bientot',...dimanche(n)}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const net=u=>/^https:\/\//.test(u||'')?u:'';
+const dessine=()=>{vue=calcul();const b=$('films');b.textContent='';
+$('quoi').textContent=vue.e==='relache'?'Prochaine projection':vue.d.getUTCDay()?'Projection spéciale':'Projection du dimanche';
+$('jour').textContent=vue.d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'});
+const f=vue.e==='annonce'&&Array.isArray(sc.films)?sc.films.slice(0,3):[];
+if(f.length){f.forEach((x,i)=>{const a=el(net(x.lien)?'a':'div','film-l');if(net(x.lien))a.href=x.lien;
+const im=el('img');im.alt='Affiche de '+x.titre;im.onerror=()=>im.style.visibility='hidden';if(net(x.affiche))im.src=x.affiche;else im.style.visibility='hidden';
+const d=el('div');d.append(el('i','',x.heure),el('h2','',x.titre),el('p','',[x.annee,i?'':'Preshow dès '+(sc.preshow||'20H30')].filter(Boolean).join('. ')));
+if(net(x.lien)){const u=el('u','','Fiche Letterboxd');u.insertAdjacentHTML('beforeend','<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg>');d.append(u)}
+a.append(im,d);b.append(a)});
+const c=sc.aftershow;if(c&&c.titre){const a=el(net(c.lien)?'a':'div','court','Aftershow : ');if(net(c.lien))a.href=c.lien;a.append(el('b','',c.titre),[c.annee&&' ('+c.annee+')',c.duree&&', '+c.duree].filter(Boolean).join(''));b.append(a)}
+$('etiq').textContent=f[0].titre+(f.length>1?' + '+(f.length-1):'')}
+else{const v=el('div','vide'),re=vue.e==='relache';v.append(el('h2',re?'eteint':'',re?'Relâche ce dimanche':'Programme bientôt dévoilé'),el('p','',(re&&sc.message)||(re?'On rembobine, et on se retrouve la semaine suivante.':'Les films de dimanche arrivent. Ils sont annoncés en premier sur le Discord.')));
+const a=el('a','','Aller sur le Discord');a.href='https://discord.gg/cSdW9nQEzw';v.append(a);b.append(v);$('etiq').textContent='Ciné club VHS83'}
+tic()};
+const tic=()=>{const n=Date.now(),l=new Date();$('led').textContent=p2(l.getHours())+':'+p2(l.getMinutes());if(!vue.t)return;
+const s=Math.floor((vue.t-n)/1000);if(n>vue.t+DUREE||(vue.e!=='annonce'&&calcul().t!==vue.t)){dessine();return}
+if(s<=0){$('dans').textContent='ce soir';$('cpt').textContent='En direct';return}
+const j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;$('dans').textContent='dans';$('cpt').textContent=j?j+' J '+p2(h)+' H':p2(h)+' H '+p2(m)};
+window.majSeance=t=>{try{sc=JSON.parse(t)||{}}catch{sc={}}dessine()};
+majSeance(window.Appli?Appli.seance():window.SEANCE||'{}');setInterval(tic,1000);
+
+/* la salle : le vrai salon est posé par dessus par l'appli */
+const mode=(m,dit)=>{const seul=m==='chat';$('m-film').setAttribute('aria-pressed',!seul);$('m-chat').setAttribute('aria-pressed',seul);$('plein').hidden=seul;if(!dit)return;M('mode',m);
+let vu;try{vu=localStorage.aide}catch{}if(seul&&!vu){try{localStorage.aide='1'}catch{}sheet('aide')}};
+$('m-film').onclick=()=>mode('film',true);$('m-chat').onclick=()=>mode('chat',true);$('plein').onclick=()=>M('coucher');
+window.etatSalle=e=>{const er=e==='erreur',ai=e==='ailleurs';$('seg').hidden=ai;$('rev').hidden=!ai;$('plein').hidden=ai||$('m-chat').getAttribute('aria-pressed')==='true';
+$('att-t').textContent=er?'Pas de connexion':'La salle ouvre ses portes';$('att-p').textContent=er?'Vérifie ton réseau, puis réessaie.':"Quelques secondes, le temps d'éteindre les lumières.";$('reess').hidden=!er};
+$('rev').onclick=$('reess').onclick=()=>M('retourSalon');
+window.ouvrirEcran=n=>{clearTimeout(ti);$('intro').classList.add('off');sheet('');go(n)};
+window.retour=()=>{if(!$('voile').hidden){sheet('');return true}if(ecran!=='accueil'){go('accueil');return true}return false};
+const page=p=>{sheet('');go('salle');M('connexion',p)};
+$('connect').onclick=()=>page('login');$('inscrire').onclick=()=>page('register');
+
+/* logo qui s'incline avec le téléphone */
+let bx=0,by=.6,px=0,py=0;window.pencher=(x,y)=>{if(calme.matches)return;bx+=(x-bx)*.02;by+=(y-by)*.02;px+=(x-bx-px)*.25;py+=(y-by-py)*.25;const c=(v,m)=>Math.max(-m,Math.min(m,v));lg.style.setProperty('--ry',c(-px*45,18).toFixed(1)+'deg');lg.style.setProperty('--rx',c(py*35,14).toFixed(1)+'deg')};
+
+/* le club */
+$('invite').onclick=()=>M('partager');
+
+/* réglages et rappel */
+const bascule=b=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);return v};
+$('sw-ecr').onclick=e=>M('allume',bascule(e.currentTarget)?'oui':'non');$('sw-ecr').setAttribute('aria-checked',lu('allume','oui')==='oui');
+$('sw-rap').onclick=e=>{M('rappel',bascule(e.currentTarget));majRappel($('sw-rap').getAttribute('aria-checked')==='true')};
+window.majRappel=v=>{$('sw-rap').setAttribute('aria-checked',v);$('bell').classList.toggle('on',v)};majRappel(!!M('rappelActif'));
+const choix=(box,f)=>box.onclick=e=>{const b=e.target.closest('button');if(!b)return;all('button',box).forEach(x=>x.setAttribute('aria-pressed',x===b));f?.(b)};
+choix($('heures'),b=>M('heure',b.textContent));all('button',$('heures')).forEach(x=>x.setAttribute('aria-pressed',x.textContent===lu('heure','20H15')));
+const vhs=v=>all('button',$('vhs')).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));
+choix($('vhs'),b=>M('cassette',b.dataset.v));vhs(lu('cassette','neuve'));
+$('test').onclick=()=>{sheet('');M('essaiRappel')};
+
+go('accueil');mode(lu('mode','film'));ouvre();
+}
+</script>
+</body>
+</html>
