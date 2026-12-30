@@ -1,0 +1,11 @@
+{
+  "statut": "annonce",
+  "date": "2027-01-03",
+  "preshow": "20H30",
+  "films": [
+    { "titre": "Ninja Zombie", "annee": "1992", "heure": "21H00", "affiche": "https://image.tmdb.org/t/p/w342/AFFICHE1.jpg", "lien": "https://letterboxd.com/film/ninja-zombie/" },
+    { "titre": "Deuxième film", "annee": "1989", "heure": "22H30", "affiche": "https://image.tmdb.org/t/p/w342/AFFICHE2.jpg", "lien": "https://letterboxd.com/film/deuxieme-film/" }
+  ],
+  "aftershow": { "titre": "Court métrage", "annee": "2018", "duree": "10 min", "lien": "https://letterboxd.com/film/court-metrage/" },
+  "message": ""
+}
